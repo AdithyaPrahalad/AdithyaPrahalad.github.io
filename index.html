@@ -377,10 +377,10 @@
 
   <div class="wrap">
     <div class="stats reveal">
-      <div class="stat"><div class="n"><span data-count="100">0</span><em>+</em></div><p>clients served through Macrobot, my first company</p></div>
-      <div class="stat"><div class="n"><span data-count="14">0</span></div><p>my age when I founded that company</p></div>
-      <div class="stat"><div class="n"><span data-count="4">0</span></div><p>countries I've lived and studied in</p></div>
-      <div class="stat"><div class="n"><span data-count="20">0</span><em>+</em></div><p>certificates, awards and programmes</p></div>
+      <div class="stat"><div class="n"><span data-count="100">100</span><em>+</em></div><p>clients served through Macrobot, my first company</p></div>
+      <div class="stat"><div class="n"><span data-count="14">14</span></div><p>my age when I founded that company</p></div>
+      <div class="stat"><div class="n"><span data-count="4">4</span></div><p>countries I've lived and studied in</p></div>
+      <div class="stat"><div class="n"><span data-count="20">20</span><em>+</em></div><p>certificates, awards and programmes</p></div>
     </div>
   </div>
 </header>
@@ -414,7 +414,8 @@
         <div class="fill" id="jfill"></div>
         <div class="stop"><div class="yr">2011 &ndash; 2014</div><h4><span class="flag">🇮🇳</span>Hyderabad, India</h4><p>Early school years. First places in elocution, an abacus level certificate and a silver medal in roller speed skating.</p></div>
         <div class="stop"><div class="yr">2015 &ndash; 2017</div><h4><span class="flag">🇲🇾</span>Kuala Lumpur, Malaysia</h4><p>Took KidoCode's Hour of Code workshop, which started everything. Earned a Taekwondo Malaysia (WTF) grade.</p></div>
-        <div class="stop"><div class="yr">2018 &ndash; 2024</div><h4><span class="flag">🇦🇪</span>Dubai, UAE</h4><p>Founded Macrobot at 14, invented a predictive healthcare device that was featured in Friday Magazine, and joined Dubai Future Foundation's AREA 2071 learning hub.</p></div>
+        <div class="stop"><div class="yr">2018 &ndash; 2020</div><h4><span class="flag">🇦🇪</span>Dubai, UAE</h4><p>Moved to Dubai. Competed in the Young City Makers Championship and joined Dubai Future Foundation's AREA 2071 learning hub.</p></div>
+        <div class="stop"><div class="yr">2020 &ndash; 2024</div><h4><span class="flag">🚀</span>Founding Macrobot</h4><p>Founded Macrobot at 14 and grew it to 100+ clients. Built a predictive healthcare device that Friday Magazine featured among its Young Innovators in August 2021.</p></div>
         <div class="stop"><div class="yr">2024 &ndash; now</div><h4><span class="flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>Edinburgh, Scotland</h4><p>Robotics at Heriot-Watt, home of the National Robotarium. Now looking for a summer 2027 internship.</p></div>
       </div>
     </div>
@@ -614,7 +615,7 @@
         <div class="body">
           <div class="meta">INVENTION &middot; AUG 2021</div>
           <h3>Predictive Healthcare Device</h3>
-          <p>A device built to flag early warning signs of life-threatening conditions such as heart attacks and epilepsy. Friday Magazine (UAE) featured it in 2021 and named me one of three young UAE innovators.</p>
+          <p>A device built to flag early warning signs of life-threatening conditions such as heart attacks and epilepsy. Friday Magazine (UAE) featured it in August 2021 as one of its three "Young Innovators".</p>
           <div class="pills"><span class="pill">IoT</span><span class="pill">Sensors</span><span class="pill">Health tech</span></div>
           <a class="more" href="#press">Read the feature &darr;</a>
         </div>
@@ -666,12 +667,12 @@
       <div class="grid-bg"></div>
       <div style="position:relative">
         <div class="kicker">In the press</div>
-        <h2>Friday Magazine named me one of the UAE's young changemakers.</h2>
-        <p>In August 2021 the UAE's Friday Magazine profiled three young innovators building technology for a better world. My feature covered how I taught myself to code, started Macrobot at 14, and set out to build a device that could warn people about a heart attack or epileptic seizure before it happens.</p>
+        <h2>Friday Magazine named me one of the UAE's Young Innovators.</h2>
+        <p>Friday Magazine's 20 August 2021 cover story, "Young Innovators", profiled three UAE-based students creating tools to make the world a better place. My feature covered how I taught myself to code, started Macrobot at 14, and set out to build a device that could warn people about a heart attack or epileptic seizure before it happens.</p>
         <a class="btn" href="https://drive.google.com/file/d/1qJPGAj7Q31mSl6MhZOyhKtEWmMnYjRrX/view" target="_blank" rel="noopener">Read the article <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <div class="mag" aria-hidden="true">
-        <div class="mh">Friday<small>UAE &middot; AUGUST 2021</small></div>
+        <div class="mh">Friday<small>UAE &middot; 20.08.2021 &middot; YOUNG INNOVATORS</small></div>
         <div class="head2">Dubai teen's healthcare initiative</div>
         <div class="line"></div><div class="line" style="width:86%"></div><div class="line" style="width:92%"></div><div class="line" style="width:70%"></div>
         <div class="line" style="margin-top:16px"></div><div class="line" style="width:80%"></div><div class="line" style="width:88%"></div>
@@ -845,7 +846,11 @@
   }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   function countUp(el){
-    const end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+    const end = +el.dataset.count;
+    // the final number is already in the HTML; only animate when frames are really running
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return;
+    const t0 = performance.now(), dur = 1400;
+    setTimeout(() => { el.textContent = end; }, dur + 400);   // never leave a counter stuck mid-way
     const step = t => { const k = Math.min(1,(t-t0)/dur), e = 1 - Math.pow(1-k,3); el.textContent = Math.round(end*e); if (k<1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
