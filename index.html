@@ -84,7 +84,7 @@
 
   /* ---------- hero ---------- */
   .hero{position:relative;padding:150px 0 70px;overflow:hidden}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr 1fr;gap:48px;align-items:center}
+  .hero .hero-grid{position:relative;display:grid;grid-template-columns:1.12fr 1fr;gap:48px;align-items:center}
   .status{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:var(--ink-2);padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);margin-bottom:26px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative}
   .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--green);opacity:.5;animation:ping 2s infinite}
@@ -272,9 +272,9 @@
   }
 
   /* responsive */
-  @media (max-width:1000px){
+  @media screen and (max-width:1000px){
     .links{display:none}
-    .hero .wrap{grid-template-columns:1fr;gap:48px}
+    .hero .hero-grid{grid-template-columns:1fr;gap:48px}
     .about{grid-template-columns:1fr;gap:56px}
     .lab{max-width:600px;width:100%;margin:0 auto}
     .tile,.tile.wide{grid-column:span 3}
@@ -285,7 +285,85 @@
     .job{grid-template-columns:150px 1fr;}
     .job .type{display:none}
   }
-  @media (max-width:700px){
+  /* ---------- print / PDF ---------- */
+  .print-only{display:none}
+  @page{size:A4;margin:12mm 11mm}
+  @media print{
+    :root,:root[data-theme],:root:not([data-theme="light"]){
+      --bg:#ffffff; --surface:#ffffff; --surface-2:#f3f3ef; --ink:#0b0f19; --ink-2:#2a3140;
+      --muted:#4b5463; --faint:#7a8393; --line:#e2e2dc; --line-2:#d0d0c8;
+      --accent:#2449e8; --accent-soft:rgba(36,73,232,.09); --hot:#f15a0d; --hot-soft:rgba(241,90,13,.11);
+      --green:#16a34a; --grid:rgba(11,15,25,.05); --shadow:none; color-scheme:light;
+    }
+    html{scroll-behavior:auto}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13px}
+    .nav,.progress,.hint,.tabs,.copy,.grid-bg,.more[href^="#"],.socials{display:none!important}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    *{animation:none!important;transition:none!important}
+    .print-only{display:block}
+    .print-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted);border-bottom:1px solid var(--line);padding:0 0 8px;margin:0 0 10px}
+    .print-head a{color:var(--accent)}
+    .wrap{max-width:none;padding:0}
+    section{padding:34px 0}
+    .hero{padding:10px 0 10px}
+    html{zoom:.8}
+    .lab{display:none!important}
+    .hero .hero-grid{display:block}
+    .lede{max-width:70ch}
+    h1{font-size:46px}
+    h1 .u::after{transform:none}
+    .lede{font-size:14.5px;margin-top:14px}
+    .hero .btns{margin-top:18px}
+    .btn{padding:8px 14px;font-size:13px;border-radius:10px}
+    .status{margin-bottom:14px}
+    .stats{margin-top:26px}
+    .stat{padding:14px 16px}
+    .stat .n{font-size:30px}
+    .stat p{font-size:12px}
+    h2{font-size:34px}
+    .sub{font-size:14px;margin-top:8px}
+    .head,.ach-head{margin-bottom:22px}
+    .kicker{margin-bottom:8px}
+    .about{grid-template-columns:1fr 1fr;gap:32px}
+    .about-text p{font-size:14px;margin-top:10px}
+    .stop{padding-bottom:16px}
+    .stop.lit::before,.stop::before{border-color:var(--accent);background:var(--accent)}
+    .journey .fill{height:calc(100% - 16px)!important}
+    .bento{gap:12px}
+    .tile{padding:18px;border-radius:16px}
+    .tile,.tile.wide{grid-column:span 2}
+    .tile.wide{grid-column:span 3}
+    .projects{grid-template-columns:1fr 1fr;gap:14px}
+    .proj{padding:10px 10px 16px;border-radius:18px}
+    .proj.feature,.proj.span{grid-column:span 2;grid-template-columns:1fr 1fr}
+    .proj.feature .thumb{min-height:0;aspect-ratio:16/10}
+    .thumb{margin-bottom:12px}
+    .proj h3{font-size:18px}
+    .proj p,.proj li{font-size:13px}
+    .press{padding:30px;grid-template-columns:1.5fr 1fr;gap:24px;border-radius:20px}
+    .press h2{font-size:28px}
+    .press p{font-size:13.5px}
+    .mag{width:190px}
+    .job{grid-template-columns:130px 1fr;padding:16px 4px;gap:18px}
+    .job .type{display:none}
+    .job h3{font-size:17px}
+    .job p{font-size:13.5px}
+    .certs{grid-template-columns:repeat(3,1fr);gap:10px}
+    .cert{padding:12px 14px;border-radius:14px}
+    .cert b{font-size:13.5px}
+    .cert span{font-size:12px}
+    .contact{padding:40px 0 20px}
+    .contact h2{font-size:56px}
+    .avail{margin-top:22px}
+    .proj,.cert,.job,.tile,.press,.stat,.stop,.about-card,.lab,.stats{break-inside:avoid}
+    h2,.kicker{break-after:avoid}
+    .head,.ach-head,.head > div,.ach-head > div{break-inside:avoid}
+    .mag .mh small{line-height:1.5}
+    footer a{display:none}
+    footer{padding:14px 0}
+  }
+
+  @media screen and (max-width:700px){
     .wrap{padding:0 16px}
     .nav{padding:0 10px}
     .nav-inner{padding:0 6px 0 14px}
@@ -313,6 +391,7 @@
 </head>
 <body>
 <div class="progress" id="progress"></div>
+<div class="wrap print-only"><div class="print-head"><span>Adithya Prahalad Vissapragada &middot; Portfolio</span><span>Interactive version: <a href="https://adithyaprahalad.github.io">adithyaprahalad.github.io</a></span></div></div>
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
@@ -337,7 +416,7 @@
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
   <div class="grid-bg"></div>
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div>
       <div class="status reveal"><span class="dot"></span>Open to summer 2027 engineering internships</div>
       <h1 class="reveal d1">I build <span class="u">robots</span>,<br>chips <span class="soft">&amp; the code<br>between them.</span></h1>
